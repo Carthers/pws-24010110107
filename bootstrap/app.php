@@ -1,11 +1,12 @@
 <?php
 
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
-use symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
-use symfony\Component\HttpKernel\Exception\notFoundHttpException;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -25,12 +26,12 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (HttpExceptionInterface $e, Request $request) {
             if ($request->is('api/*')) {
                 $message = match (true) {
-                    $e->getPrevious() instanceof ModelNotFoundException => "Data not found",
-                    $e instanceof NotFoundHttpException => "Endpoint not found",
+                    $e->getPrevious() instanceof ModelNotFoundException => 'Data not found.',
+                    $e instanceof NotFoundHttpException => 'Endpoint not found.',
                     default => $e->getMessage(),
                 };
-            
-                return response()->json(["message" => $message], $e->getStatusCode(), $e->getHeaders());
+
+                return response()->json(['message' => $message], $e->getStatusCode(), $e->getHeaders());
             }
         });
     })->create();
