@@ -47,4 +47,17 @@ class DistrictController extends Controller
 
         return response()->noContent();
     }
+
+    public function restore(int $id)
+    {
+        // Hanya cari data yang sedang terhapus, selain itu 404
+        $district = District::onlyTrashed()->findOrFail($id);
+
+        // Induk harus masih aktif
+        abort_if(City::whereKey($district->city_id)->doesntExist(), 409, 'City is deleted.');
+
+        $district->restore();
+
+        return new DistrictResource($district);
+    }
 }
