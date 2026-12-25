@@ -49,12 +49,23 @@
 `POST /api/cities/{id}/restore` dengan token admin:
 
 ```json
-TEMPEL_RESPONS_200_DI_SINI
+{
+    "data": {
+        "id": 5,
+        "province_id": 4,
+        "code": "K3015",
+        "name": "Kota Uji",
+        "created_at": "2026-12-25T12:40:24.000000Z",
+        "updated_at": "2026-12-25T12:40:25.000000Z"
+    }
+}
 ```
 
 ### Contoh Restore Ditolak (409)
 `POST /api/cities/{id}/restore` saat provinsinya sudah dihapus:
 
 ```json
-TEMPEL_RESPONS_409_DI_SINI
+{
+    "message": "Province is deleted."
+}
 ```
