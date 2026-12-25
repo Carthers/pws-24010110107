@@ -32,3 +32,29 @@
 | `PUT` | `/api/districts/{district}` | Memperbarui seluruh field data kecamatan |
 | `PATCH` | `/api/districts/{district}` | Memperbarui sebagian field data kecamatan |
 | `DELETE` | `/api/districts/{district}` | Menghapus kecamatan (soft delete) |
+
+---
+
+## Tugas 3: JWT dan Hak Akses
+
+### Tabel Hak Akses
+| Endpoint | Tanpa token | user | operator | admin |
+| :--- | :---: | :---: | :---: | :---: |
+| GET provinces, cities, districts | 401 | 200 | 200 | 200 |
+| POST, PUT, PATCH, DELETE `/api/provinces` | 401 | 403 | 403 | ✓ |
+| POST, PUT, PATCH, DELETE `/api/cities` dan `/api/districts` | 401 | 403 | ✓ | ✓ |
+| POST `/api/cities/{id}/restore` dan `/api/districts/{id}/restore` | 401 | 403 | 403 | ✓ |
+
+### Contoh Restore Berhasil (200)
+`POST /api/cities/{id}/restore` dengan token admin:
+
+```json
+TEMPEL_RESPONS_200_DI_SINI
+```
+
+### Contoh Restore Ditolak (409)
+`POST /api/cities/{id}/restore` saat provinsinya sudah dihapus:
+
+```json
+TEMPEL_RESPONS_409_DI_SINI
+```
